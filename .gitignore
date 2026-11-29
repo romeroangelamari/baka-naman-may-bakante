@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Secrets: never commit these
+.env
+.streamlit/secrets.toml
+
+# Large or re-creatable files
+data/raw/
+data/yolo_cepdof/
+models/
+runs/
+*.engine
+results/raw_*.csv
+results/benchmark_test_*.csv
+results/e2e_forecasts/
+results/logs/
+results/label_checks/
+
+# SQLite working files (the database itself, app/bakante.db, IS committed for the deployed app)
+app/bakante.db-wal
+app/bakante.db-shm

@@ -1,0 +1,10 @@
+# Packages for the deployed dashboard only (Streamlit Community Cloud reads this file).
+# The CPU build of PyTorch is much smaller than the default GPU build and is all the server can use.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
+ultralytics>=8.4.0
+streamlit>=1.40
+pandas
+numpy
+plotly

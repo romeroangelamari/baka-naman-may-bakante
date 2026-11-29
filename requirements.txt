@@ -1,0 +1,15 @@
+# Everything needed to rebuild and run the project on your laptop (Python 3.12).
+# Install with:  python -m pip install -r requirements.txt
+# On a computer with an NVIDIA GPU, install the CUDA build of PyTorch FIRST (see the build guide, Step 5),
+# otherwise ultralytics installs the CPU-only build.
+ultralytics>=8.4.0      # YOLO detection (brings torch, torchvision, opencv-python)
+lightgbm                # forecasting
+prophet                 # forecasting
+pandas
+numpy
+scipy                   # statistical tests
+matplotlib              # paper figures
+streamlit>=1.40         # dashboard
+plotly                  # dashboard charts
+pytest                  # automated tests
+playwright              # load test (then run: python -m playwright install chromium)

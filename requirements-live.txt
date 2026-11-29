@@ -1,0 +1,3 @@
+# Phase 10 only (live ESP32-CAM pilot): the receiver that accepts pictures from the cameras.
+fastapi
+uvicorn
