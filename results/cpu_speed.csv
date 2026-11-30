@@ -1,0 +1,3 @@
+model,device,imgsz,ms_median,ms_mean,rooms_per_process_at_1_frame_per_min
+yolo26n,cpu,640,51.52989999623969,52.066781002795324,1164
+yolo26n,cpu,1280,237.6252500107512,227.98399799736217,252

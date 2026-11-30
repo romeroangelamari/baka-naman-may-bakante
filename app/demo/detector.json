@@ -1,0 +1,6 @@
+{
+  "model": "yolo26n.pt",
+  "imgsz": 1280,
+  "conf": 0.2,
+  "sequence": "all_off"
+}

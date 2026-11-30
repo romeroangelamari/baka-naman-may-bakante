@@ -1,0 +1,5 @@
+system_vs,only_system_correct,only_other_correct,p_value
+Plain forecast (yhat),1,15,0.000518798828125
+"Cautious forecast, perfect counts",18,12,0.36159460805356514
+Random eligible room,123,37,5.467693565432384e-12
+Static least-used room,97,18,2.792528455178105e-14

@@ -1,0 +1,7 @@
+space,capacity,mean_occupancy_%,peak_people,peak_%,median_daily_peak,intervals_80%_full_%,intervals_empty_%
+S1 Library,20,27.7,17.0,85.0,10.0,0.22,8.78
+S2 Large lecture room,40,6.91,38.0,95.0,3.0,1.29,66.74
+S3 Small lecture room,24,9.41,22.0,91.67,5.0,1.94,50.29
+S4 Lecture room,84,15.41,78.0,92.86,43.0,1.85,35.23
+S5 Study zone 1,32,21.01,32.0,100.0,19.5,2.6,27.41
+S6 Study zone 2,32,19.05,32.0,100.0,19.0,4.07,32.67

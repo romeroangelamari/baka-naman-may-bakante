@@ -1,0 +1,17 @@
+students,policy,rooms_used,fullest,gini,overflow_%
+25,greedy_cautious,2.644,0.686,0.427,0.089
+25,greedy_plain,2.567,0.662,0.428,0.0
+25,soft_cautious,4.078,0.615,0.378,0.0
+25,soft_plain,4.367,0.611,0.379,0.0
+50,greedy_cautious,2.656,0.955,0.439,3.511
+50,greedy_plain,2.589,0.909,0.439,2.222
+50,soft_cautious,4.867,0.739,0.323,0.0
+50,soft_plain,5.211,0.731,0.315,0.0
+100,greedy_cautious,2.667,1.735,0.496,24.878
+100,greedy_plain,2.611,1.623,0.493,21.778
+100,soft_cautious,5.4,1.067,0.284,3.656
+100,soft_plain,5.489,1.065,0.275,3.722
+200,greedy_cautious,2.667,3.309,0.556,50.633
+200,greedy_plain,2.611,3.09,0.554,46.717
+200,soft_cautious,5.822,1.89,0.28,22.522
+200,soft_plain,5.944,1.885,0.274,22.478

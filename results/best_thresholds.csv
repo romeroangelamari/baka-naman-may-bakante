@@ -1,0 +1,17 @@
+model,imgsz,threshold,val_mae
+models\yolo11s_cepdof\weights\best.pt,640,0.25,0.55
+models\yolo26s_cepdof\weights\best.pt,640,0.5,0.476
+yolo11n.pt,640,0.1,1.776
+yolo11s.pt,640,0.25,0.979
+yolo26n.pt,640,0.15,1.834
+yolo26s.pt,640,0.3,0.856
+yolov8n.pt,640,0.15,1.831
+yolov8s.pt,640,0.2,0.993
+models\yolo11s_cepdof\weights\best.pt,1280,0.3,1.047
+models\yolo26s_cepdof\weights\best.pt,1280,0.4,0.83
+yolo11n.pt,1280,0.25,0.872
+yolo11s.pt,1280,0.35,0.658
+yolo26n.pt,1280,0.2,0.972
+yolo26s.pt,1280,0.35,0.591
+yolov8n.pt,1280,0.2,1.024
+yolov8s.pt,1280,0.3,0.636

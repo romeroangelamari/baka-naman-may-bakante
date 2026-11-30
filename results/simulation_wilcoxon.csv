@@ -1,0 +1,9 @@
+students,a,b,overflow_soft_cautious_%,overflow_greedy_cautious_%,runs,p_value,overflow_soft_plain_%
+25,soft_cautious,greedy_cautious,0.0,0.08888888888888889,90,0.15729920705028502,
+50,soft_cautious,greedy_cautious,0.0,3.5111111111111115,90,7.949546988583427e-06,
+100,soft_cautious,greedy_cautious,3.6555555555555554,24.87777777777778,90,1.7246956873958777e-16,
+200,soft_cautious,greedy_cautious,22.522222222222222,50.63333333333334,90,1.734097243251657e-16,
+25,soft_cautious,soft_plain,0.0,,90,1.0,0.0
+50,soft_cautious,soft_plain,0.0,,90,1.0,0.0
+100,soft_cautious,soft_plain,3.6555555555555554,,90,0.2133532536211803,3.722222222222222
+200,soft_cautious,soft_plain,22.522222222222222,,90,0.8295484194265664,22.477777777777778
