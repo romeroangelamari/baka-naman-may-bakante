@@ -60,7 +60,7 @@ for imgsz in [640, 1280]:
 
     # Wilcoxon signed-rank test: the best model against every other model, on the same frames
     top = summary.index[0]
-    e = d.pivot_table(index="image_path", columns="model", values="abs_err")
+    e = d.pivot_table(index=["dataset", "sequence", "image_path"], columns="model", values="abs_err")
     rows = []
     for m in summary.index[1:]:
         both = e[[top, m]].dropna()

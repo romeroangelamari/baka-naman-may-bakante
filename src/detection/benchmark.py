@@ -1,10 +1,3 @@
-# src/detection/benchmark.py   (Steps 13 and 17)
-# Runs every model ONCE per split and input size at a low confidence (0.10) and saves the confidence
-# of every person box. The threshold sweep (Step 14) and the test scores (Step 17) are then computed
-# from this file in seconds, instead of running the models again for every threshold.
-#   python src/detection/benchmark.py val 640      (also: val 1280, test 640, test 1280)
-# Already-finished models are skipped, so you can stop and restart it, or rerun it after fine-tuning
-# to add the fine-tuned models.
 import glob
 import os
 import sys
@@ -21,17 +14,18 @@ LOW_CONF = 0.10                                                       # lowest t
 
 
 def run(weights, frames, imgsz):
+    """One image at a time: only one picture is in memory at once (passing YOLO the whole list of
+    paths makes it open every image first, which runs out of memory on an 8 GB laptop)."""
     model = YOLO(weights)
     model.predict(frames["image_path"].iloc[0], imgsz=imgsz, verbose=False)       # warm-up, not timed
     rows, t0 = [], time.time()
-    results = model.predict(list(frames["image_path"]), stream=True, imgsz=imgsz, conf=LOW_CONF,
-                            classes=[0], max_det=300, verbose=False)
-    for i, (r, f) in enumerate(zip(results, frames.itertuples())):
+    for i, f in enumerate(frames.itertuples()):
+        r = model.predict(f.image_path, imgsz=imgsz, conf=LOW_CONF, classes=[0], max_det=300, verbose=False)[0]
         confs = sorted(r.boxes.conf.tolist(), reverse=True)
         rows.append({"model": weights, "dataset": f.dataset, "sequence": f.sequence, "frame": f.frame,
                      "image_path": f.image_path, "gt": f.gt, "confs": ";".join(f"{c:.3f}" for c in confs),
                      "ms": r.speed["inference"]})                              # the model's own timer
-        if i % 2000 == 0:
+        if i % 500 == 0:
             print(f"  {weights}: {i}/{len(frames)} ({time.time() - t0:.0f} s)", flush=True)
     return pd.DataFrame(rows)
 

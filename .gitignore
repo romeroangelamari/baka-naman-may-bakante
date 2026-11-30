@@ -22,3 +22,10 @@ results/label_checks/
 # SQLite working files (the database itself, app/bakante.db, IS committed for the deployed app)
 app/bakante.db-wal
 app/bakante.db-shm
+
+/*.pt
+*.onnx
+*.bak
+
+data/*.zip
+data/colab/
