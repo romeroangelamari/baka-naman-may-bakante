@@ -103,7 +103,8 @@ def as_of_picker():
     st.session_state["_time"] = st.session_state.get("clock_time", times[12])          # 10:00 AM
     st.sidebar.markdown("### Simulated clock")
     day = st.sidebar.selectbox("Day", days, key="_day", format_func=lambda d: f"{d:%a, %b %d %Y}")
-    t = st.sidebar.selectbox("Time", times, key="_time", format_func=lambda x: x.strftime("%I:%M %p").lstrip("0"))
+    t = st.sidebar.select_slider("Time", options=times, key="_time",
+                                format_func=lambda x: x.strftime("%I:%M %p").lstrip("0"))
     st.session_state["clock_day"], st.session_state["clock_time"] = day, t
     return pd.Timestamp.combine(day.date(), t)
 
