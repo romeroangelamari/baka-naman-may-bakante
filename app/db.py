@@ -88,6 +88,10 @@ def _load_replay():
 
 
 # ---------- simulated clock ----------
+def _remember(widget_key, store_key):
+    st.session_state[store_key] = st.session_state[widget_key]
+
+
 def as_of_picker():
     """Sidebar control for the 'current' moment. The data are a historical replay, so the user picks it.
     In live mode the current moment is simply the real time."""
@@ -98,13 +102,18 @@ def as_of_picker():
     _, fc, _ = load_all()
     days = [pd.Timestamp(d) for d in sorted(fc["ts"].dt.normalize().unique())]
     times = [pd.Timestamp(f"{h:02d}:{m:02d}").time() for h in range(7, 21) for m in (0, 15, 30, 45)]
-    # Keep the chosen moment when the user moves between pages (widget keys are reset on page change)
-    st.session_state["_day"] = st.session_state.get("clock_day", days[-1])
-    st.session_state["_time"] = st.session_state.get("clock_time", times[12])          # 10:00 AM
+    # Keep the chosen moment when the user moves between pages: the widget's own value is used while it
+    # exists, and clock_day / clock_time restore it after a page change (Streamlit clears widget keys then)
+    if "_day" not in st.session_state:
+        st.session_state["_day"] = st.session_state.get("clock_day", days[-1])
+    if "_time" not in st.session_state:
+        st.session_state["_time"] = st.session_state.get("clock_time", times[12])     # 10:00 AM
     st.sidebar.markdown("### Simulated clock")
-    day = st.sidebar.selectbox("Day", days, key="_day", format_func=lambda d: f"{d:%a, %b %d %Y}")
+    day = st.sidebar.selectbox("Day", days, key="_day", format_func=lambda d: f"{d:%a, %b %d %Y}",
+                               on_change=_remember, args=("_day", "clock_day"))
     t = st.sidebar.select_slider("Time", options=times, key="_time",
-                                format_func=lambda x: x.strftime("%I:%M %p").lstrip("0"))
+                                 format_func=lambda x: x.strftime("%I:%M %p").lstrip("0"),
+                                 on_change=_remember, args=("_time", "clock_time"))
     st.session_state["clock_day"], st.session_state["clock_time"] = day, t
     return pd.Timestamp.combine(day.date(), t)
 
